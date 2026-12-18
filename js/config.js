@@ -41,6 +41,9 @@ window.ATHOS_CONFIG = {
     background: "#ffffff",
   },
 
+  // Divisória vertical cinza no modo HTML desativada por padrão para manter fidelidade ao gabarito PNG
+  showDivider: false,
+
   quoteMaxRecommendedLength: 110,
 
   units: [

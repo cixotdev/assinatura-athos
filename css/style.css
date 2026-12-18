@@ -51,7 +51,7 @@ body {
 }
 
 .header-inner {
-  max-width: 1260px;
+  max-width: 1340px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -118,14 +118,14 @@ body {
 
 /* Main workspace */
 .app-main {
-  max-width: 1260px;
+  max-width: 1340px;
   margin: 28px auto 40px;
   padding: 0 20px;
 }
 
 .workspace-grid {
   display: grid;
-  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+  grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -486,7 +486,7 @@ body {
   border: 1px solid var(--athos-border);
   border-radius: var(--radius-md);
   background: #f8fafc;
-  padding: 20px;
+  padding: 16px;
   overflow-x: auto;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
@@ -497,8 +497,10 @@ body {
 }
 
 .html-preview-frame {
-  display: inline-block;
-  min-width: 100%;
+  display: block;
+  width: 720px;
+  max-width: none;
+  margin: 0 auto;
   background: transparent;
 }
 
@@ -511,7 +513,7 @@ body {
 .png-canvas {
   display: block;
   width: 100%;
-  max-width: 680px;
+  max-width: 720px;
   height: auto;
   border-radius: 4px;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);

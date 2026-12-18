@@ -3,7 +3,7 @@
 Aplicação web estática oficial para criação e atualização de assinaturas de e-mail dos colaboradores da **Sistema Athos**, sem dependências externas quebradas e pronta para publicação direta no **GitHub Pages**.
 
 - **URL pública:** https://cixotdev.github.io/assinatura-athos/
-- **Modo principal (HTML):** tabela (`<table>`) com CSS 100% inline, texto selecionável, links clicáveis (`mailto:`, `tel:` e `https://`) e imagens PNG hospedadas em HTTPS — ideal para colar no botão **`<>` (Código fonte)** do Webmail Locaweb (`webmail-seguro.com.br`), Outlook e Gmail.
+- **Modo principal (HTML):** tabela (`<table>` de `720px`, sem divisória cinza por padrão, logo `330×129` + espaçador `32px` + coluna de dados `358px`) com CSS 100% inline, texto selecionável, links clicáveis (`mailto:`, `tel:` e `https://`) e imagens PNG hospedadas em HTTPS — ideal para colar no botão **`<>` (Código fonte)** do Webmail Locaweb (`webmail-seguro.com.br`), Outlook e Gmail.
 - **Modo alternativo (PNG):** renderização nativa em Canvas 2D na proporção institucional `1100×289` exportada em alta nitidez (`2200×578 px`), com quebra automática de linhas para nomes, cargos e frases longas.
 
 ---

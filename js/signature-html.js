@@ -64,13 +64,13 @@
     };
   }
 
-  function buildContactRow(iconUrl, contentHtml) {
+  function buildContactRow(iconUrl, contentHtml, textColor) {
     return (
       '<tr>' +
-        '<td width="20" valign="middle" style="width: 20px; padding: 2px 6px 2px 0; line-height: 1; font-size: 1px;">' +
-          '<img src="' + escapeHtml(iconUrl) + '" width="14" height="14" alt="" style="display: block; border: 0; outline: none; width: 14px; height: 14px;">' +
+        '<td width="19" valign="middle" style="width: 19px; padding: 1px 6px 1px 0; line-height: 1; font-size: 1px;">' +
+          '<img src="' + escapeHtml(iconUrl) + '" width="13" height="13" alt="" style="display: block; border: 0; outline: none; width: 13px; height: 13px;">' +
         '</td>' +
-        '<td valign="middle" style="padding: 2px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.4; color: #706f6f; word-break: break-word;">' +
+        '<td valign="middle" style="padding: 1px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.2; color: ' + textColor + '; word-break: break-word;">' +
           contentHtml +
         '</td>' +
       '</tr>'
@@ -123,7 +123,8 @@
       rows.push(
         buildContactRow(
           base + "assets/icons/pin.png",
-          '<span style="color: ' + textColor + ';">' + escapeHtml(unitText) + "</span>"
+          '<span style="color: ' + textColor + ';">' + escapeHtml(unitText) + "</span>",
+          textColor
         )
       );
     }
@@ -138,7 +139,8 @@
             linkStyle +
             '">' +
             escapeHtml(cfg.social.label) +
-            "</a>"
+            "</a>",
+          textColor
         )
       );
     }
@@ -153,7 +155,8 @@
             linkStyle +
             '">' +
             escapeHtml(fullEmail) +
-            "</a>"
+            "</a>",
+          textColor
         )
       );
     }
@@ -168,7 +171,8 @@
             linkStyle +
             '">' +
             escapeHtml(cfg.website) +
-            "</a>"
+            "</a>",
+          textColor
         )
       );
     }
@@ -184,7 +188,8 @@
             linkStyle +
             '">' +
             escapeHtml(phoneText) +
-            "</a>"
+            "</a>",
+          textColor
         )
       );
     }
@@ -200,7 +205,8 @@
             linkStyle +
             '">' +
             escapeHtml(mobileText) +
-            "</a>"
+            "</a>",
+          textColor
         )
       );
     }
@@ -209,7 +215,7 @@
     if (quoteText) {
       quoteBlock =
         '<tr>' +
-          '<td style="padding: 6px 0 10px 0; font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: italic; line-height: 1.4; color: ' +
+          '<td style="padding: 5px 0 8px 0; font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-style: italic; line-height: 1.2; color: ' +
             textColor +
             '; word-break: break-word;">' +
             "&ldquo;" + escapeHtml(quoteText) + "&rdquo;" +
@@ -218,48 +224,55 @@
     } else {
       quoteBlock =
         '<tr>' +
-          '<td style="height: 10px; font-size: 1px; line-height: 10px;">&nbsp;</td>' +
+          '<td style="height: 8px; font-size: 1px; line-height: 8px;">&nbsp;</td>' +
         "</tr>";
     }
 
+    var showDivider = Boolean(cfg.showDivider);
+    var middleCell = showDivider
+      ? '<td width="32" valign="middle" align="center" style="width: 32px; padding: 8px 0; background-color: ' +
+          bgColor +
+          ';">' +
+          '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="1" style="width: 1px; border-collapse: collapse;">' +
+            '<tr><td style="width: 1px; height: 132px; background-color: ' +
+              dividerColor +
+              '; font-size: 1px; line-height: 1px;">&nbsp;</td></tr>' +
+          "</table>" +
+        "</td>"
+      : '<td width="32" style="width: 32px; font-size: 1px; line-height: 1px; background-color: ' +
+          bgColor +
+          ';">&nbsp;</td>';
+
     var html =
-      '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="660" style="width: 100%; max-width: 660px; border-collapse: collapse; background-color: ' +
+      '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="720" style="width: 100%; max-width: 720px; border-collapse: collapse; background-color: ' +
         bgColor +
         '; font-family: Arial, Helvetica, sans-serif;">' +
         "<tr>" +
-          '<td width="268" valign="middle" style="width: 268px; padding: 14px 18px 14px 12px; vertical-align: middle; background-color: ' +
+          '<td width="330" valign="bottom" style="width: 330px; padding: 10px 0 0 0; vertical-align: bottom; background-color: ' +
             bgColor +
             ';">' +
             '<img src="' +
               escapeHtml(logoSrc) +
-              '" width="238" height="93" alt="' +
+              '" width="330" height="129" alt="' +
               escapeHtml(logoAlt) +
-              '" style="display: block; border: 0; outline: none; text-decoration: none; width: 238px; height: auto; background-color: ' +
+              '" style="display: block; border: 0; outline: none; text-decoration: none; width: 330px; height: auto; background-color: ' +
               bgColor +
               ';">' +
           "</td>" +
-          '<td width="1" valign="middle" style="width: 1px; padding: 14px 0; background-color: ' +
-            bgColor +
-            ';">' +
-            '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="1" style="width: 1px; border-collapse: collapse;">' +
-              '<tr><td style="width: 1px; height: 144px; background-color: ' +
-                dividerColor +
-                '; font-size: 1px; line-height: 1px;">&nbsp;</td></tr>' +
-            "</table>" +
-          "</td>" +
-          '<td valign="middle" style="padding: 14px 12px 14px 18px; vertical-align: middle; background-color: ' +
+          middleCell +
+          '<td width="358" valign="top" style="width: 358px; padding: 2px 8px 14px 0; vertical-align: top; background-color: ' +
             bgColor +
             '; font-family: Arial, Helvetica, sans-serif;">' +
             '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="width: 100%; border-collapse: collapse;">' +
               "<tr>" +
-                '<td style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 17px; font-weight: bold; line-height: 1.25; letter-spacing: 0.3px; color: ' +
+                '<td style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: bold; line-height: 1.15; letter-spacing: 0.3px; color: ' +
                   nameColor +
                   '; word-break: break-word;">' +
                   escapeHtml(nameText) +
                 "</td>" +
               "</tr>" +
               "<tr>" +
-                '<td style="padding: 2px 0 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; line-height: 1.3; letter-spacing: 0.2px; color: ' +
+                '<td style="padding: 2px 0 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: bold; line-height: 1.15; letter-spacing: 0.2px; color: ' +
                   roleColor +
                   '; word-break: break-word;">' +
                   escapeHtml(roleText) +
