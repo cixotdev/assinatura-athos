@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Assinatura — Sistema Athos</title>
+  <meta name="description" content="Gerador oficial de assinatura de e-mail em HTML (Webmail Locaweb, Outlook e Gmail) e PNG de alta nitidez da Sistema Athos.">
+  <link rel="icon" type="image/svg+xml" href="assets/athos-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-mark">
+          <img src="assets/athos-logo.png" alt="Sistema Athos" width="110" height="43">
+        </span>
+        <div>
+          <h1 class="brand-title">Gerador de Assinatura</h1>
+          <p class="brand-subtitle">Sistema Athos — Padrão institucional para Webmail, Outlook e Gmail</p>
+        </div>
+      </div>
+      <span class="header-pill">
+        <span class="header-pill-dot" aria-hidden="true"></span>
+        HTML Inline + PNG 2x
+      </span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="workspace-grid">
+      <!-- Formulário -->
+      <section class="card" aria-labelledby="form-section-title">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="form-section-title">Dados do colaborador</h2>
+            <p class="card-subtitle">A prévia atualiza automaticamente conforme você preenche.</p>
+          </div>
+        </div>
+
+        <form id="signature-form" class="form-stack" novalidate>
+          <div class="field">
+            <label class="field-label" for="field-name">
+              Nome <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="field-name"
+              name="name"
+              type="text"
+              class="input"
+              placeholder="Ex.: João Vitor"
+              autocomplete="name"
+              required
+            >
+            <span id="error-name" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="field-role">
+              Cargo ou Departamento <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="field-role"
+              name="role"
+              type="text"
+              class="input"
+              placeholder="Ex.: Técnico de Suporte"
+              autocomplete="organization-title"
+              required
+            >
+            <span id="error-role" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="field-unit">Unidade / Endereço</label>
+            <select id="field-unit" name="unit" class="select"></select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="field-quote-select">Frase</label>
+            <select id="field-quote-select" name="quote" class="select"></select>
+          </div>
+
+          <div id="custom-quote-wrap" class="field" hidden>
+            <div class="field-label-row">
+              <label class="field-label" for="field-custom-quote">Frase personalizada</label>
+              <span id="custom-quote-counter" class="counter">0 / 110</span>
+            </div>
+            <textarea
+              id="field-custom-quote"
+              name="customQuote"
+              class="textarea"
+              rows="2"
+              maxlength="180"
+              placeholder="Digite uma frase curta que represente seu trabalho..."
+            ></textarea>
+            <div id="custom-quote-warning" class="soft-warning" hidden>
+              Frase acima de 110 caracteres — recomendamos encurtar para manter a assinatura equilibrada.
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="field-email-user">E-mail corporativo</label>
+            <div class="input-group">
+              <input
+                id="field-email-user"
+                name="emailUser"
+                type="text"
+                class="input"
+                placeholder="nome.sobrenome"
+                autocomplete="username"
+                spellcheck="false"
+                autocapitalize="none"
+              >
+              <span id="email-domain-suffix" class="input-suffix">@sistemaathos.com.br</span>
+            </div>
+            <span class="field-hint">Digite apenas o usuário antes do @ (se colar o e-mail completo, o domínio é ajustado automaticamente).</span>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="field-phone">Telefone fixo</label>
+              <label class="checkbox-row" for="field-show-phone">
+                <input id="field-show-phone" name="showPhone" type="checkbox" checked>
+                <span>Exibir na assinatura</span>
+              </label>
+            </div>
+            <div class="inline-action-row">
+              <input
+                id="field-phone"
+                name="phone"
+                type="tel"
+                class="input"
+                placeholder="+55 012 3908 7777"
+              >
+              <button type="button" id="btn-reset-phone" class="btn btn-ghost btn-sm" title="Restaurar telefone padrão da Matriz">
+                Restaurar padrão
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="field-mobile">Celular / WhatsApp (opcional)</label>
+            <input
+              id="field-mobile"
+              name="mobile"
+              type="tel"
+              class="input"
+              placeholder="+55 012 99999 9999"
+              autocomplete="tel-national"
+            >
+            <span class="field-hint">Formatação automática para 8 ou 9 dígitos (+55 0## #### #### ou +55 0## ##### ####).</span>
+          </div>
+
+          <div class="field">
+            <label class="checkbox-row" for="field-show-facebook">
+              <input id="field-show-facebook" name="showFacebook" type="checkbox" checked>
+              <span>Mostrar Facebook (facebook.com/sistemaathos)</span>
+            </label>
+          </div>
+
+          <div class="form-footer">
+            <button type="button" id="btn-reset-all" class="btn btn-ghost">
+              Limpar / Restaurar padrão
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Pré-visualização e exportação -->
+      <div class="preview-column">
+        <section class="card" aria-labelledby="preview-section-title">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="preview-section-title">Pré-visualização em tempo real</h2>
+              <p class="card-subtitle">Compare os modos HTML (recomendado) e PNG antes de copiar.</p>
+            </div>
+          </div>
+
+          <div class="preview-toolbar">
+            <div class="segmented" role="tablist" aria-label="Modo de saída da assinatura">
+              <button
+                type="button"
+                id="tab-btn-html"
+                class="segmented-btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-html"
+              >
+                HTML (Webmail)
+              </button>
+              <button
+                type="button"
+                id="tab-btn-png"
+                class="segmented-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-png"
+              >
+                PNG (Imagem)
+              </button>
+            </div>
+
+            <div class="segmented" role="group" aria-label="Cor de fundo da prévia">
+              <button type="button" id="bg-btn-light" class="segmented-btn is-active" aria-pressed="true">
+                Fundo claro
+              </button>
+              <button type="button" id="bg-btn-dark" class="segmented-btn" aria-pressed="false">
+                Fundo escuro
+              </button>
+            </div>
+          </div>
+
+          <div id="preview-sample-badge" class="sample-badge" hidden>
+            Prévia ilustrativa — preencha Nome e Cargo para habilitar a exportação.
+          </div>
+
+          <!-- Painel HTML -->
+          <div id="panel-html" role="tabpanel" aria-labelledby="tab-btn-html">
+            <div id="https-warning-banner" class="https-banner" hidden>
+              <strong>Aviso de execução local:</strong> esta página está sendo aberta fora de HTTPS sem
+              <code>publicBaseUrl</code> configurado em <code>js/config.js</code>. As imagens do código HTML
+              só carregam em e-mails externos quando geradas a partir do link publicado no GitHub Pages
+              (ou com <code>publicBaseUrl</code> HTTPS definido).
+            </div>
+
+            <div id="preview-stage-html" class="preview-stage">
+              <div id="html-signature-mount" class="html-preview-frame"></div>
+            </div>
+            <p class="preview-meta">
+              Texto selecionável, links clicáveis (e-mail, site, telefone e Facebook) e CSS 100% inline em <code>&lt;table&gt;</code>.
+            </p>
+
+            <div class="action-bar">
+              <button type="button" id="btn-copy-html-code" class="btn btn-primary">
+                Copiar código HTML (&lt;&gt;)
+              </button>
+              <button type="button" id="btn-copy-html-visual" class="btn btn-accent">
+                Copiar visual formatado
+              </button>
+              <button type="button" id="btn-download-html" class="btn btn-secondary">
+                Baixar .html
+              </button>
+            </div>
+
+            <details class="accordion accordion-inside">
+              <summary>Ver código HTML gerado</summary>
+              <div class="accordion-body">
+                <div class="code-toolbar">
+                  <span>Pronto para colar no botão <strong>&lt;&gt; (Código fonte)</strong> do Webmail Locaweb</span>
+                  <button type="button" id="btn-copy-code-inline" class="btn btn-secondary btn-sm">
+                    Copiar código
+                  </button>
+                </div>
+                <pre id="generated-html-code" class="code-block"></pre>
+              </div>
+            </details>
+          </div>
+
+          <!-- Painel PNG -->
+          <div id="panel-png" role="tabpanel" aria-labelledby="tab-btn-png" hidden>
+            <div id="preview-stage-png" class="preview-stage">
+              <div class="png-canvas-wrap">
+                <canvas
+                  id="png-signature-canvas"
+                  class="png-canvas"
+                  width="2200"
+                  height="578"
+                  aria-label="Prévia da assinatura em formato PNG"
+                ></canvas>
+              </div>
+            </div>
+            <p class="preview-meta">
+              Proporção institucional 1100×289 exportada em alta nitidez 2x (<strong>2200×578 px</strong>).
+            </p>
+
+            <div class="action-bar">
+              <button type="button" id="btn-download-png" class="btn btn-primary">
+                Baixar PNG
+              </button>
+              <button type="button" id="btn-copy-png" class="btn btn-secondary">
+                Copiar imagem
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tutorial Webmail Locaweb -->
+        <details class="accordion">
+          <summary>Como colocar no Webmail Locaweb</summary>
+          <div class="accordion-body">
+            <ol class="tutorial-steps">
+              <li>
+                Acesse <strong>webmail-seguro.com.br</strong>, clique em
+                <strong>Configurações</strong> → <strong>Perfil</strong> → <strong>Assinatura de e-mail</strong>.
+              </li>
+              <li>
+                Ative a assinatura e defina <strong>Adicionar assinatura: Sempre</strong>.
+              </li>
+              <li>
+                <strong>Modo HTML (recomendado):</strong> na barra do editor, clique em
+                <span class="tutorial-tag">...</span> → <span class="tutorial-tag">&lt;&gt;</span>
+                (<strong>Código fonte</strong>), cole o código copiado pelo botão
+                <strong>Copiar código HTML (&lt;&gt;)</strong>, confirme e clique em <strong>Salvar</strong>.
+              </li>
+              <li>
+                <strong>Modo PNG (imagem única):</strong> na barra do editor, clique em
+                <span class="tutorial-tag">...</span> → <strong>Inserir imagem</strong>, envie o arquivo
+                <code>.png</code> baixado e clique em <strong>Salvar</strong>.
+              </li>
+            </ol>
+            <div class="tutorial-tip">
+              <strong>Dica:</strong> após salvar, envie um e-mail de teste para uma conta Gmail e/ou Outlook
+              para conferir o carregamento das imagens e dos links clicáveis.
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    Sistema Athos • Gerador interno de assinaturas
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/signature-html.js"></script>
+  <script src="js/signature-png.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
