@@ -13,8 +13,8 @@ Aplicação web estática oficial para criação e atualização de assinaturas 
 
 1. Acesse [webmail-seguro.com.br](https://webmail-seguro.com.br) → **Configurações** → **Perfil** → **Assinatura de e-mail**.
 2. Ative a assinatura e selecione **Adicionar assinatura: Sempre**.
-3. **Para HTML (recomendado):** clique em **Copiar código HTML (`<>`)** no gerador; no editor do Webmail, clique em **`...`** → **`<>` (Código fonte)**, cole o código, confirme e clique em **Salvar**.
-4. **Para imagem única:** clique em **Baixar PNG** ou em **Baixar ≤ 64 KB** se houver limite de tamanho. No editor do Webmail, clique em **`...`** → **Inserir imagem**, envie o arquivo e clique em **Salvar**.
+3. **Para HTML (recomendado):** clique em **Copiar código HTML (`<>`)**. No editor do Webmail, clique em **`...`** → **`<>` (Código fonte)**, cole o código, confirme e clique em **Salvar**. A opção **Copiar visual formatado**, em **Outras opções de HTML**, depende do editor de destino, que pode remover as imagens ou colar só o texto.
+4. **Para imagem única:** abra a aba **Imagem (PNG / ≤ 64 KB)** ou use o atalho **Ver imagem ≤ 64 KB**. Escolha **Baixar PNG em alta nitidez** ou **Baixar ≤ 64 KB** se houver limite de tamanho. No editor do Webmail, clique em **`...`** → **Inserir imagem**, envie o arquivo e clique em **Salvar**.
 5. Envie um e-mail de teste para Gmail e/ou Outlook para validar a exibição.
 
 ---

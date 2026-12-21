@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gerador de Assinatura — Sistema Athos</title>
   <meta name="description" content="Gerador oficial de assinatura de e-mail em HTML (Webmail Locaweb, Outlook e Gmail) e PNG de alta nitidez da Sistema Athos.">
-  <link rel="icon" type="image/svg+xml" href="assets/athos-logo.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/athos-logo.svg?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
   <header class="app-header">
@@ -202,8 +202,9 @@
                 role="tab"
                 aria-selected="false"
                 aria-controls="panel-png"
+                tabindex="-1"
               >
-                PNG (Imagem)
+                Imagem (PNG / ≤ 64 KB)
               </button>
             </div>
 
@@ -234,20 +235,31 @@
               <div id="html-signature-mount" class="html-preview-frame"></div>
             </div>
             <p class="preview-meta">
-              Texto selecionável, links clicáveis (e-mail, site, telefone e Facebook) e CSS 100% inline em <code>&lt;table&gt;</code>.
+              No Webmail Locaweb, abra o editor da assinatura e cole o código em
+              <strong>&lt;&gt; (Código fonte)</strong>.
             </p>
 
             <div class="action-bar">
               <button type="button" id="btn-copy-html-code" class="btn btn-primary">
                 Copiar código HTML (&lt;&gt;)
               </button>
-              <button type="button" id="btn-copy-html-visual" class="btn btn-accent">
-                Copiar visual formatado
-              </button>
-              <button type="button" id="btn-download-html" class="btn btn-secondary">
-                Baixar .html
+              <button type="button" id="btn-open-webmail-image" class="btn btn-secondary" aria-controls="panel-png">
+                Ver imagem ≤ 64 KB
               </button>
             </div>
+
+            <details class="accordion accordion-inside">
+              <summary>Outras opções de HTML</summary>
+              <div class="accordion-body">
+                <p id="formatted-copy-help">Use em editores com suporte a conteúdo formatado. Alguns campos removem as imagens ou colam só o texto.</p>
+                <div class="action-bar">
+                  <button type="button" id="btn-copy-html-visual" class="btn btn-secondary" aria-describedby="formatted-copy-help">
+                    Copiar visual formatado
+                  </button>
+                  <button type="button" id="btn-download-html" class="btn btn-secondary">Baixar .html</button>
+                </div>
+              </div>
+            </details>
 
             <details class="accordion accordion-inside">
               <summary>Ver código HTML gerado</summary>
@@ -265,6 +277,19 @@
 
           <!-- Painel PNG -->
           <div id="panel-png" role="tabpanel" aria-labelledby="tab-btn-png" hidden>
+            <div class="webmail-options" role="group" aria-labelledby="webmail-options-title">
+              <p id="webmail-options-title"><strong>Versão leve para Webmail</strong></p>
+              <p class="preview-meta">Use PNG ou JPEG de até 64 KB se o Webmail recusar a imagem grande.</p>
+              <div class="action-bar">
+                <button type="button" id="btn-download-webmail" class="btn btn-primary">
+                  Baixar ≤ 64 KB
+                </button>
+                <button type="button" id="btn-copy-webmail" class="btn btn-secondary">
+                  Copiar ≤ 64 KB
+                </button>
+              </div>
+              <p id="webmail-result" class="preview-meta" role="status"></p>
+            </div>
             <div id="preview-stage-png" class="preview-stage">
               <div class="png-canvas-wrap">
                 <canvas
@@ -282,21 +307,12 @@
 
             <div class="action-bar">
               <button type="button" id="btn-download-png" class="btn btn-primary">
-                Baixar PNG
+                Baixar PNG em alta nitidez
               </button>
               <button type="button" id="btn-copy-png" class="btn btn-secondary">
-                Copiar imagem
+                Copiar PNG em alta nitidez
               </button>
             </div>
-            <div class="action-bar webmail-actions" role="group" aria-label="Imagem leve para Webmail">
-              <button type="button" id="btn-download-webmail" class="btn btn-secondary">
-                Baixar ≤ 64 KB
-              </button>
-              <button type="button" id="btn-copy-webmail" class="btn btn-secondary">
-                Copiar ≤ 64 KB
-              </button>
-            </div>
-            <p id="webmail-result" class="preview-meta" role="status"></p>
           </div>
         </section>
 
@@ -342,9 +358,9 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="js/config.js"></script>
-  <script src="js/signature-html.js"></script>
-  <script src="js/signature-png.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/signature-html.js?v=2"></script>
+  <script src="js/signature-png.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

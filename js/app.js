@@ -52,6 +52,7 @@
 
     btnCopyHtmlCode: document.getElementById("btn-copy-html-code"),
     btnCopyHtmlVisual: document.getElementById("btn-copy-html-visual"),
+    btnOpenWebmailImage: document.getElementById("btn-open-webmail-image"),
     btnDownloadHtml: document.getElementById("btn-download-html"),
     btnCopyCodeInline: document.getElementById("btn-copy-code-inline"),
     btnDownloadPng: document.getElementById("btn-download-png"),
@@ -393,7 +394,7 @@
       });
   }
 
-  function handleCopyHtmlVisual() {
+  async function handleCopyHtmlVisual() {
     if (!validateRequiredFields()) return;
     var data = getFormData({ forPreview: false });
     var html = HTML_GEN.buildSignatureHtml(data, CONFIG);
@@ -404,27 +405,27 @@
       typeof navigator.clipboard.write === "function" &&
       typeof window.ClipboardItem === "function"
     ) {
-      var item = new window.ClipboardItem({
-        "text/html": new Blob([html], { type: "text/html" }),
-        "text/plain": new Blob([plain], { type: "text/plain" }),
-      });
-      navigator.clipboard
-        .write([item])
-        .then(function () {
-          showToast("Assinatura formatada copiada! Cole diretamente no editor de e-mail.", "success");
-        })
-        .catch(function () {
-          if (copyRichHtmlFallback(html)) {
-            showToast("Assinatura formatada copiada!", "success");
-          } else {
-            showToast("Falha ao copiar visual formatado. Use 'Copiar código HTML (<>)'.", "error");
-          }
+      try {
+        var item = new window.ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }),
+          "text/plain": new Blob([plain], { type: "text/plain" }),
         });
-    } else if (copyRichHtmlFallback(html)) {
-      showToast("Assinatura formatada copiada!", "success");
-    } else {
-      showToast("Seu navegador não suporta cópia visual. Use 'Copiar código HTML (<>)'.", "error");
+        await navigator.clipboard.write([item]);
+        showToast("Assinatura formatada copiada! Cole em um editor com suporte a formatação.", "success");
+        return;
+      } catch (err) {
+        // Tenta copiar pela seleção quando o navegador recusa a API de área de transferência.
+      }
     }
+    try {
+      if (copyRichHtmlFallback(html)) {
+        showToast("Assinatura formatada copiada!", "success");
+        return;
+      }
+    } catch (err) {
+      // A seleção também pode ser bloqueada pelo navegador.
+    }
+    showToast("Falha ao copiar visual formatado. Use 'Copiar código HTML (<>)'.", "error");
   }
 
   function handleDownloadHtml() {
@@ -553,6 +554,8 @@
     els.tabHtml.setAttribute("aria-selected", String(isHtml));
     els.tabPng.classList.toggle("is-active", !isHtml);
     els.tabPng.setAttribute("aria-selected", String(!isHtml));
+    els.tabHtml.tabIndex = isHtml ? 0 : -1;
+    els.tabPng.tabIndex = isHtml ? -1 : 0;
 
     els.panelHtml.hidden = !isHtml;
     els.panelPng.hidden = isHtml;
@@ -694,6 +697,18 @@
     });
     els.tabPng.addEventListener("click", function () {
       switchTab("png");
+    });
+    els.tabHtml.parentElement.addEventListener("keydown", function (event) {
+      var key = event.key;
+      if (key !== "ArrowLeft" && key !== "ArrowRight" && key !== "Home" && key !== "End") return;
+      event.preventDefault();
+      var toHtml = key === "Home" || (key !== "End" && activeTab === "png");
+      switchTab(toHtml ? "html" : "png");
+      (toHtml ? els.tabHtml : els.tabPng).focus();
+    });
+    els.btnOpenWebmailImage.addEventListener("click", function () {
+      switchTab("png");
+      els.btnDownloadWebmail.focus();
     });
     els.bgLight.addEventListener("click", function () {
       setPreviewTheme("light");

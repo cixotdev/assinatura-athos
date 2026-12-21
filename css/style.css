@@ -3,7 +3,6 @@
   --athos-navy-dark: #283376;
   --athos-cyan: #36a9e1;
   --athos-cyan-dark: #0e7bb3;
-  --athos-cyan-btn: #0c84be;
   --athos-text: #1e293b;
   --athos-muted: #64748b;
   --athos-border: #e2e8f0;
@@ -360,15 +359,6 @@ body {
   background: var(--athos-navy-dark);
 }
 
-.btn-accent {
-  background: var(--athos-cyan-btn);
-  color: #ffffff;
-}
-
-.btn-accent:hover {
-  background: var(--athos-cyan-dark);
-}
-
 .btn-secondary {
   background: #ffffff;
   color: var(--athos-navy);
@@ -525,12 +515,15 @@ body {
   color: var(--athos-muted);
 }
 
-.webmail-actions {
-  margin-top: 8px;
+.webmail-options {
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid var(--athos-border);
+  border-radius: var(--radius-md);
 }
 
 #webmail-result:empty {
-  display: none;
+  margin: 0;
 }
 
 .action-bar {
