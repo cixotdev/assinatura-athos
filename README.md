@@ -5,6 +5,7 @@ Aplicação web estática oficial para criação e atualização de assinaturas 
 - **URL pública:** https://cixotdev.github.io/assinatura-athos/
 - **Modo principal (HTML):** tabela (`<table>` de `720px`, sem divisória cinza por padrão, logo `330×129` + espaçador `32px` + coluna de dados `358px`) com CSS 100% inline, texto selecionável, links clicáveis (`mailto:`, `tel:` e `https://`) e imagens PNG hospedadas em HTTPS — ideal para colar no botão **`<>` (Código fonte)** do Webmail Locaweb (`webmail-seguro.com.br`), Outlook e Gmail.
 - **Modo alternativo (PNG):** renderização nativa em Canvas 2D na proporção institucional `1100×289` exportada em alta nitidez (`2200×578 px`), com quebra automática de linhas para nomes, cargos e frases longas.
+- **Imagem leve para Webmail:** na aba PNG, use **Baixar ≤ 64 KB** ou **Copiar ≤ 64 KB** para obter uma imagem de até 65.536 bytes. O gerador tenta PNG em `1100×289 px`, converte para JPEG e reduz a largura conforme necessário. A resolução menor reduz a nitidez em relação ao PNG de `2200×578 px`. Se o navegador recusar a cópia, a imagem é baixada.
 
 ---
 
@@ -13,7 +14,7 @@ Aplicação web estática oficial para criação e atualização de assinaturas 
 1. Acesse [webmail-seguro.com.br](https://webmail-seguro.com.br) → **Configurações** → **Perfil** → **Assinatura de e-mail**.
 2. Ative a assinatura e selecione **Adicionar assinatura: Sempre**.
 3. **Para HTML (recomendado):** clique em **Copiar código HTML (`<>`)** no gerador; no editor do Webmail, clique em **`...`** → **`<>` (Código fonte)**, cole o código, confirme e clique em **Salvar**.
-4. **Para PNG (imagem única):** clique em **Baixar PNG** no gerador; no editor do Webmail, clique em **`...`** → **Inserir imagem**, envie o arquivo `.png` e clique em **Salvar**.
+4. **Para imagem única:** clique em **Baixar PNG** ou em **Baixar ≤ 64 KB** se houver limite de tamanho. No editor do Webmail, clique em **`...`** → **Inserir imagem**, envie o arquivo e clique em **Salvar**.
 5. Envie um e-mail de teste para Gmail e/ou Outlook para validar a exibição.
 
 ---

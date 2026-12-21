@@ -525,6 +525,14 @@ body {
   color: var(--athos-muted);
 }
 
+.webmail-actions {
+  margin-top: 8px;
+}
+
+#webmail-result:empty {
+  display: none;
+}
+
 .action-bar {
   display: flex;
   flex-wrap: wrap;

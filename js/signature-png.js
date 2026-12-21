@@ -413,11 +413,60 @@
     );
   }
 
+  async function renderWebmailImage(data, config) {
+    var cfg = config || global.ATHOS_CONFIG || {};
+    var whiteConfig = Object.assign({}, cfg, {
+      colors: Object.assign({}, cfg.colors, { background: "#ffffff" }),
+    });
+    var canvas = document.createElement("canvas");
+    if (document.fonts) await document.fonts.ready;
+    await renderSignatureToCanvas(canvas, data, whiteConfig, 1);
+
+    var limit = 65536;
+    var qualities = [0.82, 0.75, 0.68, 0.60];
+    var widths = [BASE_WIDTH, 900, 720];
+    var blob;
+
+    function encode(source, mime, quality) {
+      return new Promise(function (resolve, reject) {
+        source.toBlob(function (result) {
+          if (result) resolve(result);
+          else reject(new Error("Não foi possível codificar a imagem."));
+        }, mime, quality);
+      });
+    }
+
+    for (var width of widths) {
+      var output = canvas;
+      if (width !== BASE_WIDTH) {
+        output = document.createElement("canvas");
+        output.width = width;
+        output.height = Math.round(BASE_HEIGHT * width / BASE_WIDTH);
+        var ctx = output.getContext("2d");
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(canvas, 0, 0, output.width, output.height);
+      }
+
+      blob = await encode(output, "image/png");
+      if (blob.size <= limit) {
+        return { blob: blob, mime: blob.type, size: blob.size, withinLimit: true, width: width };
+      }
+      for (var quality of qualities) {
+        blob = await encode(output, "image/jpeg", quality);
+        if (blob.size <= limit) {
+          return { blob: blob, mime: blob.type, size: blob.size, withinLimit: true, width: width };
+        }
+      }
+    }
+    return { blob: blob, mime: blob.type, size: blob.size, withinLimit: false, width: widths[widths.length - 1] };
+  }
+
   global.AthosSignaturePng = {
     BASE_WIDTH: BASE_WIDTH,
     BASE_HEIGHT: BASE_HEIGHT,
     DEFAULT_SCALE: DEFAULT_SCALE,
     renderSignatureToCanvas: renderSignatureToCanvas,
     renderSignatureToBlob: renderSignatureToBlob,
+    renderWebmailImage: renderWebmailImage,
   };
 })(window);

@@ -288,6 +288,15 @@
                 Copiar imagem
               </button>
             </div>
+            <div class="action-bar webmail-actions" role="group" aria-label="Imagem leve para Webmail">
+              <button type="button" id="btn-download-webmail" class="btn btn-secondary">
+                Baixar ≤ 64 KB
+              </button>
+              <button type="button" id="btn-copy-webmail" class="btn btn-secondary">
+                Copiar ≤ 64 KB
+              </button>
+            </div>
+            <p id="webmail-result" class="preview-meta" role="status"></p>
           </div>
         </section>
 
@@ -312,7 +321,8 @@
               <li>
                 <strong>Modo PNG (imagem única):</strong> na barra do editor, clique em
                 <span class="tutorial-tag">...</span> → <strong>Inserir imagem</strong>, envie o arquivo
-                <code>.png</code> baixado e clique em <strong>Salvar</strong>.
+                baixado e clique em <strong>Salvar</strong>. Se o Webmail limitar o tamanho a 64 KB,
+                use <strong>Baixar ≤ 64 KB</strong>.
               </li>
             </ol>
             <div class="tutorial-tip">

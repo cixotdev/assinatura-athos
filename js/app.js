@@ -56,6 +56,9 @@
     btnCopyCodeInline: document.getElementById("btn-copy-code-inline"),
     btnDownloadPng: document.getElementById("btn-download-png"),
     btnCopyPng: document.getElementById("btn-copy-png"),
+    btnDownloadWebmail: document.getElementById("btn-download-webmail"),
+    btnCopyWebmail: document.getElementById("btn-copy-webmail"),
+    webmailResult: document.getElementById("webmail-result"),
 
     toastContainer: document.getElementById("toast-container"),
   };
@@ -494,6 +497,54 @@
       });
   }
 
+  async function handleWebmailImage(copy) {
+    if (!validateRequiredFields()) return;
+    var data = getFormData({ forPreview: false });
+    els.btnDownloadWebmail.disabled = true;
+    els.btnCopyWebmail.disabled = true;
+    els.webmailResult.textContent = "Gerando imagem para o Webmail…";
+
+    try {
+      var result = await PNG_GEN.renderWebmailImage(data, CONFIG);
+      if (!result.withinLimit) {
+        els.webmailResult.textContent = "Não foi possível gerar uma imagem de até 65.536 bytes.";
+        return;
+      }
+
+      var isJpeg = result.mime === "image/jpeg";
+      var size = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 }).format(result.size / 1024);
+      var bytes = result.size.toLocaleString("pt-BR");
+      var details = (isJpeg ? "JPEG" : "PNG") + " · " + result.width + " px · " + size + " KiB (" + bytes + " bytes).";
+      if (isJpeg || result.width < PNG_GEN.BASE_WIDTH) {
+        details += " " + (isJpeg ? "Convertida para JPEG" : "Imagem");
+        if (result.width < PNG_GEN.BASE_WIDTH) details += " com largura reduzida";
+        details += " para respeitar o limite.";
+      }
+      var filename = "assinatura-athos-" + slugify(data.name) + (isJpeg ? ".jpg" : ".png");
+
+      if (copy && navigator.clipboard && typeof navigator.clipboard.write === "function" &&
+          typeof window.ClipboardItem === "function") {
+        try {
+          await navigator.clipboard.write([new window.ClipboardItem({ [result.mime]: result.blob })]);
+          els.webmailResult.textContent = "Imagem copiada. " + details;
+          return;
+        } catch (err) {
+          // Alguns navegadores aceitam PNG no clipboard, mas recusam JPEG.
+        }
+      }
+
+      triggerDownload(result.blob, filename);
+      els.webmailResult.textContent = (copy ? "Cópia indisponível. Download iniciado. " : "Download iniciado. ") + details;
+    } catch (err) {
+      els.webmailResult.textContent = window.location.protocol === "file:"
+        ? "Abra o gerador pelo endereço publicado ou por um servidor local para exportar a imagem."
+        : "Não foi possível exportar a imagem para o Webmail.";
+    } finally {
+      els.btnDownloadWebmail.disabled = false;
+      els.btnCopyWebmail.disabled = false;
+    }
+  }
+
   function switchTab(tab) {
     activeTab = tab;
     var isHtml = tab === "html";
@@ -658,6 +709,12 @@
     els.btnCopyCodeInline.addEventListener("click", handleCopyHtmlCode);
     els.btnDownloadPng.addEventListener("click", handleDownloadPng);
     els.btnCopyPng.addEventListener("click", handleCopyPng);
+    els.btnDownloadWebmail.addEventListener("click", function () {
+      handleWebmailImage(false);
+    });
+    els.btnCopyWebmail.addEventListener("click", function () {
+      handleWebmailImage(true);
+    });
   }
 
   function init() {
