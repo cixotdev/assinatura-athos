@@ -1,0 +1,9 @@
+*.png
+!/assets/athos-base.png
+!/assets/athos-logo.png
+!/assets/icons/*.png
+/screenshots/
+/test-results/
+/playwright-report/
+.DS_Store
+Thumbs.db
