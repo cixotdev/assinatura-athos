@@ -20,9 +20,15 @@
   }
 
   function sanitizeTelHref(phone) {
-    var cleaned = String(phone || "").replace(/[^\d+]/g, "");
-    if (!cleaned) return "";
-    return cleaned.charAt(0) === "+" ? cleaned : "+" + cleaned;
+    var value = String(phone || "").trim();
+    var digits = value.replace(/\D/g, "");
+    if (!digits) return "";
+    if (value.startsWith("+")) {
+      return "+" + digits.replace(/^550(?=\d{10,11}$)/, "55");
+    }
+    if (/^0\d{10,11}$/.test(digits)) return "+55" + digits.slice(1);
+    if (/^\d{10,11}$/.test(digits)) return "+55" + digits;
+    return /^55\d{10,11}$/.test(digits) ? "+" + digits : digits;
   }
 
   function ensureTrailingSlash(url) {
@@ -177,8 +183,8 @@
       );
     }
 
-    if (phoneText) {
-      var telHref = sanitizeTelHref(phoneText);
+    var telHref = sanitizeTelHref(phoneText);
+    if (telHref) {
       rows.push(
         buildContactRow(
           base + "assets/icons/phone.png",
@@ -194,8 +200,8 @@
       );
     }
 
-    if (mobileText) {
-      var mobileHref = sanitizeTelHref(mobileText);
+    var mobileHref = sanitizeTelHref(mobileText);
+    if (mobileHref) {
       rows.push(
         buildContactRow(
           base + "assets/icons/phone.png",

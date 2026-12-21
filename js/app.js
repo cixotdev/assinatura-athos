@@ -67,7 +67,7 @@
   /**
    * Sanitiza o campo de usuário de e-mail:
    * - remove espaços
-   * - se o usuário colar o e-mail completo (ex.: joao.carvalho@sistemaathos.com.br),
+   * - se o usuário colar o e-mail completo (ex.: joao.cardoso@sistemaathos.com.br),
    *   remove tudo a partir do '@'
    * - converte para minúsculas
    */
@@ -89,8 +89,8 @@
     var digits = String(raw || "").replace(/\D/g, "");
     if (!digits) return "";
 
-    // Remove código do país "55" se colado no início
-    if (digits.startsWith("55") && digits.length > 2) {
+    // Distingue o DDI explícito ou um número internacional completo do DDD 55.
+    if (digits.startsWith("55") && (String(raw).trim().startsWith("+") || digits.length > 11)) {
       digits = digits.slice(2);
     }
     // Remove zero à esquerda do DDD se digitado
@@ -238,6 +238,8 @@
     var valid = true;
     var nameOk = els.name.value.trim().length > 0;
     var roleOk = els.role.value.trim().length > 0;
+    els.name.setAttribute("aria-invalid", String(!nameOk));
+    els.role.setAttribute("aria-invalid", String(!roleOk));
 
     if (!nameOk) {
       els.name.classList.add("is-invalid");
@@ -534,6 +536,8 @@
 
     els.name.classList.remove("is-invalid");
     els.role.classList.remove("is-invalid");
+    els.name.removeAttribute("aria-invalid");
+    els.role.removeAttribute("aria-invalid");
     els.errName.textContent = "";
     els.errRole.textContent = "";
 
@@ -547,6 +551,7 @@
     els.name.addEventListener("input", function () {
       if (els.name.value.trim()) {
         els.name.classList.remove("is-invalid");
+        els.name.removeAttribute("aria-invalid");
         els.errName.textContent = "";
       }
       updatePreviews();
@@ -555,6 +560,7 @@
     els.role.addEventListener("input", function () {
       if (els.role.value.trim()) {
         els.role.classList.remove("is-invalid");
+        els.role.removeAttribute("aria-invalid");
         els.errRole.textContent = "";
       }
       updatePreviews();

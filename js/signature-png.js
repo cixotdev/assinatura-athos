@@ -1,7 +1,7 @@
 /**
  * Renderizador PNG de alta nitidez (Canvas 2D nativo) — Sistema Athos
  *
- * - Proporção fiel ao gabarito JOÃO VITOR: 1100x289 (exportado em 2x -> 2200x578)
+ * - Proporção fiel ao gabarito JOÃO CARDOSO: 1100x289 (exportado em 2x -> 2200x578)
  * - Aguarda `document.fonts.ready` (Montserrat) e o carregamento dos PNGs locais
  * - Ajuste automático de tamanho e quebra de linha para nomes, cargos e frases longas
  *   sem nunca cortar texto na borda direita

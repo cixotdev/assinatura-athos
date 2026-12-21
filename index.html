@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="author" content="João Cardoso">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gerador de Assinatura — Sistema Athos</title>
   <meta name="description" content="Gerador oficial de assinatura de e-mail em HTML (Webmail Locaweb, Outlook e Gmail) e PNG de alta nitidez da Sistema Athos.">
@@ -51,8 +52,9 @@
               name="name"
               type="text"
               class="input"
-              placeholder="Ex.: João Vitor"
+              placeholder="Ex.: João Cardoso"
               autocomplete="name"
+              aria-describedby="error-name"
               required
             >
             <span id="error-name" class="field-error" role="alert"></span>
@@ -69,6 +71,7 @@
               class="input"
               placeholder="Ex.: Técnico de Suporte"
               autocomplete="organization-title"
+              aria-describedby="error-role"
               required
             >
             <span id="error-role" class="field-error" role="alert"></span>
@@ -323,7 +326,8 @@
   </main>
 
   <footer class="app-footer">
-    Sistema Athos • Gerador interno de assinaturas
+    Sistema Athos • Gerador interno de assinaturas |
+    Desenvolvido e mantido por <a href="https://github.com/cixotdev" target="_blank" rel="noopener noreferrer">João Cardoso</a>
   </footer>
 
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>

@@ -31,7 +31,7 @@ window.ATHOS_CONFIG = {
    * - Preencha manualmente se quiser apontar para um domínio próprio no futuro
    *   (ex.: "https://assinatura.sistemaathos.com.br/").
    */
-  publicBaseUrl: "",
+  publicBaseUrl: "https://cixotdev.github.io/assinatura-athos/",
 
   colors: {
     name: "#364395",

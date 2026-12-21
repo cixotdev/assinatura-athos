@@ -649,6 +649,10 @@ body {
   color: var(--athos-muted);
 }
 
+.app-footer a {
+  color: inherit;
+}
+
 /* Toasts */
 .toast-container {
   position: fixed;

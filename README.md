@@ -28,7 +28,7 @@ Todas as informações institucionais ficam centralizadas em [`js/config.js`](js
    - **`quotes`**: frases institucionais pré-prontas (além das opções *"Sem frase"* e *"Frase personalizada..."*).
    - **`defaultPhone`**: telefone fixo padrão preenchido automaticamente (`+55 012 3908 7777`).
    - **`social`**: rótulo, link e ativação (`enabled: true/false`) do Facebook.
-   - **`publicBaseUrl`**: deixe vazio (`""`) para detectar automaticamente a URL HTTPS do GitHub Pages. Se futuramente migrarem para um domínio próprio (ex.: `https://assinatura.sistemaathos.com.br/`), basta preencher esse campo com a nova URL terminando em `/`.
+   - **`publicBaseUrl`**: por padrão, aponta para o GitHub Pages, inclusive quando o gerador é aberto localmente. Ao migrar para outro domínio, informe a nova URL pública HTTPS terminando em `/`. Um valor vazio ativa a detecção automática quando a página é aberta em HTTPS.
 3. Clique em **Commit changes...** na branch `main`. O GitHub Pages republica automaticamente em ~1 minuto.
 
 ---
@@ -77,3 +77,7 @@ Para trocar ou atualizar a identidade visual de **todas as assinaturas HTML já 
 │   └── rasterize-assets.py
 └── README.md
 ```
+
+## Autoria e manutenção
+
+Desenvolvimento e manutenção por [João Cardoso](https://github.com/cixotdev).
